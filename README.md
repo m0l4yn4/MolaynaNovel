@@ -1,7 +1,6 @@
-# ห้องสมุดนิยาย — วิธีติดตั้ง (ฟรี ประมาณ 10 นาที)
+# Molayna-Novel website
 
-1. สมัคร https://supabase.com แล้วกด New project
-2. เมนู SQL Editor → วางเนื้อหา `schema.sql` (แก้อีเมลในไฟล์ก่อน) → Run
+1. ເວັບນີ້ສ້າງເພື່ອສະຫນອງຄວາມຕ້ອງການບຽວຂັ້ນສຸດຂອງຂ້ອຍເອງl` (แก้อีเมลในไฟล์ก่อน) → Run
 3. เมนู Authentication → Users → Add user ใส่อีเมลเดียวกับข้อ 2 + รหัสผ่าน (ติ๊ก Auto confirm)
    แล้วไปที่ Sign In / Providers → Email → ปิด "Confirm email" (ให้เพื่อนสมัครแล้วใช้ได้ทันที ไม่ต้องรออีเมลยืนยัน)
 4. Project Settings → API คัดลอก Project URL และ anon public key ไปใส่ใน `index.html` (ช่วงบนของ `<script>`)
