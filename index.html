@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molayna-Novel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f7fc4' stroke-width='2'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600&family=Noto+Serif+Lao:wght@400;600&family=Noto+Sans+Lao:""wght@400;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f4ff;--card:rgba(255,255,255,.6);--inp:rgba(255,255,255,.75);--ink:#1b3350;--mut:#5f7f9e;--line:rgba(110,175,230,.38);--ac:#8fd0fa;--acink:#0f2d4d;--hd:#2f78b5;--chip:rgba(143,208,250,.3);--star:#e8b13a;--serif:"Noto Serif Thai","Noto Serif Lao",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a2e;--card:rgba(32,60,98,.5);--inp:rgba(8,22,44,.55);--ink:#e8f3ff;--mut:#9fb8d4;--line:rgba(155,214,251,.24);--ac:#9bd6fb;--acink:#08203a;--hd:#aadcff;--chip:rgba(155,214,251,.16);--star:#f5d27a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at top,color-mix(in srgb,var(--ac) 50%,transparent),transparent 65%) fixed no-repeat;color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Lao","Noto Sans Thai",system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+h1{font:600 1.55rem/1.3 var(--serif);color:var(--hd);margin:.3em 0}h2{font:600 1.15rem var(--serif);margin:1.6em 0 .5em}
+.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line);position:relative}
+.top:after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:var(--ac);transform:translateX(-50%) rotate(45deg)}
+a{color:inherit;text-decoration:none}
+.i{display:inline-flex;vertical-align:-3px;margin-right:6px}
+.card{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 6px 24px rgba(100,170,230,.18)}
+.item{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:1px 10px;font-size:.8rem;margin:0 6px 4px 0}
+.mut{color:var(--mut);font-size:.88rem}
+button{font:inherit;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.p{background:var(--ac);color:var(--acink);border-color:var(--ac)}button.l{border:0;background:none;color:var(--mut);padding:2px 6px}
+input,select,textarea{font:inherit;width:100%;padding:8px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--inp);color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.body{white-space:pre-wrap;font:1.08rem/2 var(--serif);max-width:62ch}
+.st button{border:0;background:none;color:var(--line);padding:2px}.st svg{width:28px;height:28px}
+.st button.on,.star{color:var(--star)}.st button.on svg,.star svg{fill:currentColor}
+.ok{color:var(--hd);margin-left:4px}.ok .i{margin:0}.ok svg{width:14px;height:14px}
+.tg{margin:0 6px 8px 0;padding:4px 14px;border-radius:99px}.tg.on{background:var(--ac);color:var(--acink);border-color:var(--ac);font-weight:600}
+.cm{border-top:1px solid var(--line);padding:8px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* === ใส่ค่าจาก Supabase (Project Settings > API) === */
+const SUPABASE_URL='https://iauxjtwkssbugwaibplf.supabase.co', SUPABASE_KEY='sb_publishable_x79uMETISmaVci-1-XSbPw_A-kPjcDL';
+/* ============================================== */
+const GENRES=['แฟนตาซี','โรแมนติก','สืบสวน/ระทึกขวัญ','ไซไฟ','สยองขวัญ','ดราม่า','ผจญภัย','แอคชัน','ตลก','ย้อนยุค','อื่น ๆ'];
+const LANGS=['ไทย','ລາວ','English','中文','日本語','한국어','Español','Français','อื่น ๆ'];
+const P={book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',right:'<path d="M5 12h14M12 5l7 7-7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',check:'<path d="M20 6L9 17l-5-5"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>'};
+const I=n=>{const s=document.createElement('span');s.className='i';s.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;return s};
+function h(t,p,...k){const e=document.createElement(t);let v0;for(const[a,v]of Object.entries(p||{})){if(a==='class')e.className=v;else if(a==='value')v0=v;else if(a.startsWith('on'))e[a]=v;else if(v!=null&&v!==false)e.setAttribute(a,a==='placeholder'||a==='title'?tr(v):v)}k.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(typeof c==='string'?tr(c):c))});if(v0!==undefined)e.value=v0;return e}
+const B=(t,ic,fn,c)=>h('button',{class:c||'',onclick:fn},ic?I(ic):null,t);
+const fmt=t=>t?new Date(t).toLocaleDateString(lang==='lo'?'lo-LA':'th-TH',{day:'numeric',month:'short',year:'numeric'}):'-';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=ls.get('lang')==='lo'?'lo':'th';
+const D={
+'ห้องสมุดนิยาย':'ຫໍສະໝຸດນິຍາຍ',
+'โพสต์นิยายใหม่':'ໂພສຕ໌ນິຍາຍໃໝ່',
+'ชื่อเรื่อง':'ຊື່ເລື່ອງ',
+'เรื่องย่อ':'ເລື່ອງຫຍໍ້',
+'สร้างนิยาย':'ສ້າງນິຍາຍ',
+'ยังไม่มีนิยาย':'ຍັງບໍ່ມີນິຍາຍ',
+' ตอน':' ຕອນ',
+'จบแล้ว':'ຈົບແລ້ວ',
+'กำลังเขียน':'ກຳລັງຂຽນ',
+'เริ่ม ':'ເລີ່ມ ',
+' · อัปเดตล่าสุด ':' · ອັບເດດຫຼ້າສຸດ ',
+' · จบ ':' · ຈົບ ',
+'กลับ':'ກັບຄືນ',
+'ภาษา: ':'ພາສາ: ',
+'เริ่มลง ':'ເລີ່ມລົງ ',
+' · โพสต์ล่าสุด ':' · ໂພສຕ໌ຫຼ້າສຸດ ',
+' · วันที่จบ ':' · ວັນທີຈົບ ',
+' คะแนนรวมทุกตอน':' ຄະແນນລວມທຸກຕອນ',
+'เพิ่มตอนใหม่':'ເພີ່ມຕອນໃໝ່',
+'เปลี่ยนเป็นกำลังเขียน':'ປ່ຽນເປັນກຳລັງຂຽນ',
+'ทำเครื่องหมายว่าจบแล้ว':'ໝາຍວ່າຈົບແລ້ວ',
+'ตอนที่ ':'ຕອນທີ ',
+'ชื่อตอน':'ຊື່ຕອນ',
+'เนื้อหา…':'ເນື້ອໃນ…',
+'โพสต์ตอนนี้':'ໂພສຕ໌ຕອນນີ້',
+'ใส่ชื่อตอนและเนื้อหา':'ໃສ່ຊື່ຕອນແລະເນື້ອໃນ',
+'สารบัญ':'ສາລະບານ',
+'ยังไม่มีตอน':'ຍັງບໍ່ມີຕອນ',
+' คอมเมนต์':' ຄອມເມັ້ນ',
+'คอมเมนต์รวมของเรื่อง':'ຄອມເມັ້ນລວມຂອງເລື່ອງ',
+'ตอนก่อนหน้า':'ຕອນກ່ອນໜ້າ',
+'ตอนถัดไป':'ຕອນຖັດໄປ',
+'ลงเมื่อ ':'ລົງເມື່ອ ',
+'คอมเมนต์ตอนนี้':'ຄອມເມັ້ນຕອນນີ້',
+'ยังไม่มีคอมเมนต์ มาเป็นคนแรกได้เลย':'ຍັງບໍ່ມີຄອມເມັ້ນ ມາເປັນຄົນທຳອິດໄດ້ເລີຍ',
+'ไม่ล็อกอินก็คอมเมนต์ได้ แค่ใส่ชื่อเล่น (ถ้าล็อกอิน ชื่อจะมีเครื่องหมายยืนยัน)':'ບໍ່ເຂົ້າສູ່ລະບົບກໍຄອມເມັ້ນໄດ້ ພຽງແຕ່ໃສ່ຊື່ຫຼິ້ນ (ຖ້າເຂົ້າສູ່ລະບົບ ຊື່ຈະມີເຄື່ອງໝາຍຢືນຢັນ)',
+'ชื่อเล่น (ไม่เกิน 30 ตัวอักษร)':'ຊື່ຫຼິ້ນ (ບໍ່ເກີນ 30 ຕົວອັກສອນ)',
+'เขียนคอมเมนต์…':'ຂຽນຄອມເມັ້ນ…',
+'ส่งคอมเมนต์':'ສົ່ງຄອມເມັ້ນ',
+'คอมเมนต์ในชื่อ ':'ຄອມເມັ້ນໃນຊື່ ',
+'ใส่ชื่อเล่นและข้อความก่อน':'ໃສ່ຊື່ຫຼິ້ນແລະຂໍ້ຄວາມກ່ອນ',
+'สมาชิกที่ล็อกอิน':'ສະມາຊິກທີ່ເຂົ້າສູ່ລະບົບ',
+'ลบ':'ລຶບ',
+'ประเภท (เลือกได้หลายอัน)':'ປະເພດ (ເລືອກໄດ້ຫຼາຍອັນ)',
+'ใส่ชื่อเรื่อง':'ໃສ່ຊື່ເລື່ອງ',
+'เลือกประเภทอย่างน้อย 1 อย่าง':'ເລືອກປະເພດຢ່າງໜ້ອຍ 1 ຢ່າງ',
+'ทำรายการไม่สำเร็จ: ':'ດຳເນີນການບໍ່ສຳເລັດ: ',
+'โหลดข้อมูลไม่สำเร็จ: ':'ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ: ',
+'ออกจากระบบ':'ອອກຈາກລະບົບ',
+'เข้าสู่ระบบ':'ເຂົ້າສູ່ລະບົບ',
+'สมัครสมาชิก':'ສະໝັກສະມາຊິກ',
+'ชื่อที่ใช้แสดง':'ຊື່ທີ່ໃຊ້ສະແດງ',
+'อีเมล':'ອີເມລ',
+'รหัสผ่าน (อย่างน้อย 6 ตัว)':'ລະຫັດຜ່ານ (ຢ່າງໜ້ອຍ 6 ຕົວ)',
+'สมัครและเข้าสู่ระบบ':'ສະໝັກແລະເຂົ້າສູ່ລະບົບ',
+'มีบัญชีแล้ว? เข้าสู่ระบบ':'ມີບັນຊີແລ້ວ? ເຂົ້າສູ່ລະບົບ',
+'ยังไม่มีบัญชี? สมัครสมาชิก':'ຍັງບໍ່ມີບັນຊີ? ສະໝັກສະມາຊິກ',
+'ใส่ชื่อที่ใช้แสดง':'ໃສ່ຊື່ທີ່ໃຊ້ສະແດງ',
+'สมัครแล้ว กรุณายืนยันอีเมลก่อนเข้าสู่ระบบ':'ສະໝັກແລ້ວ ກະລຸນາຢືນຢັນອີເມລກ່ອນເຂົ້າສູ່ລະບົບ',
+'แฟนตาซี':'ແຟນຕາຊີ',
+'โรแมนติก':'ໂຣແມນຕິກ',
+'สืบสวน/ระทึกขวัญ':'ສືບສວນ/ລະທຶກຂວັນ',
+'ไซไฟ':'ໄຊຟາຍ',
+'สยองขวัญ':'ສຍອງຂວັນ',
+'ดราม่า':'ດຣາມາ',
+'ผจญภัย':'ຜະຈົນໄພ',
+'แอคชัน':'ແອັກຊັນ',
+'ตลก':'ຕະຫຼົກ',
+'ย้อนยุค':'ຍ້ອນຍຸກ',
+'อื่น ๆ':'ອື່ນໆ',
+'ไทย':'ໄທ','โดย ':'ໂດຍ ','สมัครสมาชิกหรือเข้าสู่ระบบเพื่อโพสต์นิยายของคุณเอง':'ສະໝັກສະມາຊິກ ຫຼື ເຂົ້າສູ່ລະບົບເພື່ອໂພສຕ໌ນິຍາຍຂອງເຈົ້າເອງ'};
+const tr=s=>lang==='lo'&&D[s]||s;
+const al=m=>window.alert(tr(m));
+document.title=tr('ห้องสมุดนิยาย');document.documentElement.lang=lang;
+function setLang(v){lang=v;ls.set('lang',v);document.title=tr('ห้องสมุดนิยาย');document.documentElement.lang=v;route()}
+const DEV=ls.get('dev')||(()=>{const d=crypto.randomUUID();ls.set('dev',d);return d})();
+const chk=r=>{if(r.error)throw r.error;return r.data};
+const run=async f=>{try{await f()}catch(e){window.alert(tr('ทำรายการไม่สำเร็จ: ')+(e.message||e))}};
+const avg=l=>l.length?l.reduce((a,r)=>a+r.stars,0)/l.length:0;
+const sv=(a,n)=>h('span',{class:'star'},I('star'),a?a.toFixed(1):'–',h('span',{class:'mut'},' ('+n+')'));
+const F=(k,ph,tag='input')=>h(tag,{placeholder:ph,value:st.d[k]||'',oninput:e=>st.d[k]=e.target.value});
+const MULTI=(k,o)=>{st.d[k]=st.d[k]||[];return h('div',{style:'margin:4px 0 10px'},h('div',{class:'mut'},'ประเภท (เลือกได้หลายอัน)'),o.map(x=>h('button',{type:'button',class:'tg'+(st.d[k].includes(x)?' on':''),onclick:e=>{const a=st.d[k];st.d[k]=a.includes(x)?a.filter(y=>y!==x):[...a,x];e.currentTarget.classList.toggle('on',st.d[k].includes(x))}},x)))};
+const SEL=(k,o)=>{st.d[k]=st.d[k]||o[0];return h('select',{value:st.d[k],onchange:e=>st.d[k]=e.target.value},o.map(x=>h('option',{value:x},x)))};
+let sb,admin=false,user=null,st={d:{}};
+const canEdit=n=>user&&(admin||n.author===user.id);
+const uname=()=>user?(user.user_metadata?.name||user.email.split('@')[0]):'';
+const DK=()=>user?'u:'+user.id:DEV;
+const app=document.getElementById('app');
+
+function commentBox(list,novelId,chapterId){
+ const box=h('div');
+ box.append(list.length?list.map(c=>h('div',{class:'cm'},h('div',{class:'row'},h('b',{},c.nick,c.user_id?h('span',{class:'ok',title:'สมาชิกที่ล็อกอิน'},I('check')):null),h('span',{class:'mut'},fmt(c.created_at),admin||(user&&c.user_id===user.id)?h('button',{class:'l',title:'ลบ',onclick:()=>run(async()=>{chk(await sb.from('comments').delete().eq('id',c.id));route()})},I('trash')):null)),h('div',{style:'white-space:pre-wrap'},c.body))):h('div',{class:'mut'},'ยังไม่มีคอมเมนต์ มาเป็นคนแรกได้เลย'));
+ if(st.d.nick===undefined)st.d.nick=ls.get('nick')||'';
+ box.append(user?h('div',{class:'mut',style:'margin-top:10px'},'คอมเมนต์ในชื่อ ',h('b',{},uname())):h('div',{style:'margin-top:10px'},h('div',{class:'mut'},'ไม่ล็อกอินก็คอมเมนต์ได้ แค่ใส่ชื่อเล่น (ถ้าล็อกอิน ชื่อจะมีเครื่องหมายยืนยัน)'),F('nick','ชื่อเล่น (ไม่เกิน 30 ตัวอักษร)')),F('cm','เขียนคอมเมนต์…','textarea'),
+ B('ส่งคอมเมนต์','send',()=>{const n=user?uname():(st.d.nick||'').trim(),b=(st.d.cm||'').trim();if(!n||!b)return al('ใส่ชื่อเล่นและข้อความก่อน');run(async()=>{chk(await sb.from('comments').insert({novel_id:novelId,chapter_id:chapterId,nick:n.slice(0,30),body:b.slice(0,1000)}));if(!user)ls.set('nick',n);st.d.cm='';route()})},'p'));
+ return box}
+
+async function home(){
+ const ns=chk(await sb.from('novels').select('*,chapters(count)').order('updated_at',{ascending:false}));
+ const a=h('div',{},h('h1',{},'ห้องสมุดนิยาย'));
+ if(user){a.append(B('โพสต์นิยายใหม่','plus',()=>{st.nf=!st.nf;route()},'p'));
+  if(st.nf)a.append(h('div',{class:'card'},F('t','ชื่อเรื่อง'),MULTI('g',GENRES),SEL('l',LANGS),F('s','เรื่องย่อ','textarea'),B('สร้างนิยาย','check',()=>{const t=(st.d.t||'').trim();if(!t)return al('ใส่ชื่อเรื่อง');if(!st.d.g.length)return al('เลือกประเภทอย่างน้อย 1 อย่าง');run(async()=>{const r=chk(await sb.from('novels').insert({title:t,genre:st.d.g.join(', '),lang:st.d.l,synopsis:st.d.s||'',author_name:uname()}).select().single());st={d:{}};location.hash='#/novel/'+r.id})},'p')))}
+ if(!user)a.append(h('p',{class:'mut'},'สมัครสมาชิกหรือเข้าสู่ระบบเพื่อโพสต์นิยายของคุณเอง'));
+ if(!ns.length)a.append(h('p',{class:'mut'},'ยังไม่มีนิยาย'));
+ ns.forEach(n=>a.append(h('a',{class:'item',href:'#/novel/'+n.id},h('b',{style:'font-family:var(--serif)'},n.title),n.author_name?h('div',{class:'mut'},'โดย ',n.author_name):null,
+  h('div',{},n.genre.split(/,\s*/).map(g=>h('span',{class:'chip'},g)),h('span',{class:'chip'},n.lang),h('span',{class:'chip'},n.status==='completed'?'จบแล้ว':'กำลังเขียน'),h('span',{class:'chip'},n.chapters[0]?.count||0,' ตอน')),
+  h('div',{class:'mut'},'เริ่ม ',fmt(n.created_at),' · อัปเดตล่าสุด ',fmt(n.updated_at),n.ended_at?[' · จบ ',fmt(n.ended_at)]:null))));
+ return a}
+
+async function novelPage(id){
+ const [n,cs,rs,cm]=await Promise.all([sb.from('novels').select('*').eq('id',id).single(),sb.from('chapters').select('id,n,title,created_at').eq('novel_id',id).order('n'),
+  sb.from('ratings').select('chapter_id,stars,chapters!inner(novel_id)').eq('chapters.novel_id',id),sb.from('comments').select('*').eq('novel_id',id).order('created_at')]).then(r=>r.map(chk));
+ const a=h('div',{},B('กลับ','left',()=>location.hash='#/'),h('h1',{},n.title),n.author_name?h('div',{class:'mut'},'โดย ',n.author_name):null,
+  h('div',{},n.genre.split(/,\s*/).map(g=>h('span',{class:'chip'},g)),h('span',{class:'chip'},'ภาษา: ',n.lang),h('span',{class:'chip'},n.status==='completed'?'จบแล้ว':'กำลังเขียน'),h('span',{class:'chip'},cs.length,' ตอน')),
+  h('div',{class:'mut'},'เริ่มลง ',fmt(n.created_at),' · โพสต์ล่าสุด ',fmt(n.updated_at),' · วันที่จบ ',fmt(n.ended_at)),
+  h('div',{},sv(avg(rs),rs.length),h('span',{class:'mut'},' คะแนนรวมทุกตอน')),n.synopsis?h('p',{style:'white-space:pre-wrap'},n.synopsis):null);
+ if(canEdit(n)){a.append(h('div',{class:'row'},B('เพิ่มตอนใหม่','plus',()=>{st.cf=!st.cf;route()},'p'),
+  B(n.status==='completed'?'เปลี่ยนเป็นกำลังเขียน':'ทำเครื่องหมายว่าจบแล้ว','check',()=>run(async()=>{const d=n.status!=='completed';chk(await sb.from('novels').update({status:d?'completed':'ongoing',ended_at:d?new Date().toISOString():null}).eq('id',id));route()}))));
+  if(st.cf)a.append(h('div',{class:'card'},h('div',{class:'mut'},'ตอนที่ ',cs.length+1),F('ct','ชื่อตอน'),F('cb','เนื้อหา…','textarea'),B('โพสต์ตอนนี้','send',()=>{const t=(st.d.ct||'').trim(),b=(st.d.cb||'').trim();if(!t||!b)return al('ใส่ชื่อตอนและเนื้อหา');
+   run(async()=>{chk(await sb.from('chapters').insert({novel_id:id,n:cs.length+1,title:t,body:b}));chk(await sb.from('novels').update({updated_at:new Date().toISOString()}).eq('id',id));st={d:{}};route()})},'p')))}
+ a.append(h('h2',{},'สารบัญ'));if(!cs.length)a.append(h('p',{class:'mut'},'ยังไม่มีตอน'));
+ cs.forEach(c=>{const r=rs.filter(x=>x.chapter_id===c.id),k=cm.filter(x=>x.chapter_id===c.id).length;
+  a.append(h('a',{class:'item',href:`#/novel/${id}/ch/${c.id}`},h('div',{class:'row'},h('b',{},'ตอนที่ ',c.n,' ',c.title),sv(avg(r),r.length)),h('div',{class:'mut'},fmt(c.created_at),' · ',k,' คอมเมนต์')))});
+ a.append(h('h2',{},'คอมเมนต์รวมของเรื่อง'),commentBox(cm.filter(x=>!x.chapter_id),id,null));return a}
+
+async function chapterPage(id,cid){
+ const [n,cs,c,rs,cm]=await Promise.all([sb.from('novels').select('id,title').eq('id',id).single(),sb.from('chapters').select('id,n').eq('novel_id',id).order('n'),sb.from('chapters').select('*').eq('id',cid).single(),
+  sb.from('ratings').select('stars,device').eq('chapter_id',cid),sb.from('comments').select('*').eq('chapter_id',cid).order('created_at')]).then(r=>r.map(chk));
+ const i=cs.findIndex(x=>x.id===cid),my=rs.find(x=>x.device===DK());
+ return h('div',{},B(n.title,'left',()=>location.hash='#/novel/'+id),h('h1',{},'ตอนที่ ',c.n,' ',c.title),h('div',{class:'mut'},'ลงเมื่อ ',fmt(c.created_at)),h('div',{class:'body card'},c.body),
+  h('div',{class:'row'},sv(avg(rs),rs.length),h('div',{class:'st'},[1,2,3,4,5].map(s=>h('button',{class:my&&my.stars>=s?'on':'',title:s+' ★',onclick:()=>run(async()=>{chk(await sb.from('ratings').upsert({chapter_id:cid,device:DK(),stars:s}));route()})},I('star'))))),
+  h('div',{class:'row',style:'margin-top:14px'},i>0?B('ตอนก่อนหน้า','left',()=>location.hash=`#/novel/${id}/ch/${cs[i-1].id}`):h('span'),i<cs.length-1?B('ตอนถัดไป','right',()=>location.hash=`#/novel/${id}/ch/${cs[i+1].id}`,'p'):h('span')),
+  h('h2',{},'คอมเมนต์ตอนนี้'),commentBox(cm,id,cid))}
+
+function loginPage(){const su=st.su;
+ return h('div',{},B('กลับ','left',()=>location.hash='#/'),h('h1',{},su?'สมัครสมาชิก':'เข้าสู่ระบบ'),h('div',{class:'card'},
+  su?F('nm','ชื่อที่ใช้แสดง'):null,F('e','อีเมล'),h('input',{type:'password',placeholder:'รหัสผ่าน (อย่างน้อย 6 ตัว)',oninput:e=>st.d.p=e.target.value}),
+  B(su?'สมัครและเข้าสู่ระบบ':'เข้าสู่ระบบ','login',()=>run(async()=>{const e=(st.d.e||'').trim(),p=st.d.p||'';
+   if(su){const nm=(st.d.nm||'').trim();if(!nm)return al('ใส่ชื่อที่ใช้แสดง');const r=chk(await sb.auth.signUp({email:e,password:p,options:{data:{name:nm.slice(0,30)}}}));if(!r.session)return al('สมัครแล้ว กรุณายืนยันอีเมลก่อนเข้าสู่ระบบ')}
+   else chk(await sb.auth.signInWithPassword({email:e,password:p}));location.hash='#/'}),'p'),
+  h('div',{style:'margin-top:12px'},B(su?'มีบัญชีแล้ว? เข้าสู่ระบบ':'ยังไม่มีบัญชี? สมัครสมาชิก',null,()=>{st.su=!st.su;route()},'l'))))}
+
+async function route(){
+ const y=scrollY,[,a,id,b,cid]=location.hash.split('/');
+ const head=h('div',{class:'top'},h('a',{href:'#/'},h('b',{style:'font-family:var(--serif)'},I('book'),'ห้องสมุดนิยาย')),h('div',{class:'row'},B(lang==='lo'?'ไทย':'ລາວ',null,()=>setLang(lang==='lo'?'th':'lo'),'l'),user?h('span',{class:'mut'},uname()):null,user?B('ออกจากระบบ','out',()=>sb.auth.signOut()):B('เข้าสู่ระบบ','login',()=>location.hash='#/login')));
+ try{const v=a==='login'?loginPage():a==='novel'&&b==='ch'?await chapterPage(id,cid):a==='novel'?await novelPage(id):await home();app.replaceChildren(head,v)}
+ catch(e){app.replaceChildren(head,h('p',{class:'mut'},'โหลดข้อมูลไม่สำเร็จ: ',e.message||e))}
+ scrollTo(0,y)}
+addEventListener('hashchange',()=>{st={d:{}};route();scrollTo(0,0)});
+if(SUPABASE_URL.includes('YOUR-PROJECT'))app.append(h('h1',{},'ยังไม่ได้ตั้งค่า'),h('p',{},'เปิดไฟล์ index.html แล้วใส่ SUPABASE_URL และ SUPABASE_KEY ตาม README'));
+else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const setU=async s=>{user=s?s.user:null;admin=false;if(user){try{admin=(await sb.rpc('is_admin')).data===true}catch(e){}}route()};
+ sb.auth.onAuthStateChange((_,s)=>{setTimeout(()=>setU(s),0)});sb.auth.getSession().then(({data})=>setU(data.session))}
+</script>
+</body>
+</html>
