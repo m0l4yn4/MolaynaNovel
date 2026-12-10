@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m0l4yn4.github.io/MolaynaNovel/sitemap.xml
