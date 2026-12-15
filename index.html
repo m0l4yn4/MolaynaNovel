@@ -686,7 +686,7 @@ async function adminPage(){
  if(!empty.length)a.append(h('p',{class:'mut'},'ไม่มีนิยายค้างที่ไม่มีตอน'));
  empty.forEach(n=>a.append(h('div',{class:'cm row'},h('div',{},h('b',{},n.title),h('div',{class:'mut'},'ผู้เขียน: ',n.author_name||'ผู้ดูแลเว็บ',' · ',days(n),' วัน')),B('ลบ','trash',()=>ask('ลบนิยายนี้และทุกตอนถาวร?',()=>run(async()=>{await rm([n]);route()}))))));
  return a}
-const foot=()=>h('footer',{class:'foot'},h('div',{class:'brand'},I('book'),'Molayna-Novel'),h('div',{class:'mut'},'พบปัญหาการใช้งานหรือเนื้อหาละเมิดลิขสิทธิ์? ติดต่อ'),h('a',{class:'mail',href:'mailto:nakhone67@gmail.com'},I('mail'),'nakhone67@gmail.com'),h('div',{class:'mut'},'© '+new Date().getFullYear()+' Molayna-Novel'));
+const foot=()=>h('footer',{class:'foot'},h('div',{class:'brand'},I('book'),'Molayna-Novel'),h('div',{class:'mut'},'พบปัญหาการใช้งานหรือเนื้อหาละเมิดลิขสิทธิ์? ติดต่อ'),h('a',{class:'mail',href:'mailto:molaynanovel@gmail.com'},I('mail'),'molaynanovel@gmail.com'),h('div',{class:'mut'},'© '+new Date().getFullYear()+' Molayna-Novel'));
 async function route(){
  const y=scrollY,[,a,id,b,cid]=location.hash.split('/');let v;
  try{v=a==='login'?loginPage(id==='signup'):a==='novels'?await home():a==='rank'?await rankPage():a==='search'?await searchPage():a==='follows'?await followsPage():a==='admin'?await adminPage():a==='author'?await authorPage(id):a==='novel'&&b==='ch'?await chapterPage(id,cid):a==='novel'?await novelPage(id):await landing()}
