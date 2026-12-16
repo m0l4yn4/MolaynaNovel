@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://molaynanovel.nakhone67.workers.dev/sitemap.xml
